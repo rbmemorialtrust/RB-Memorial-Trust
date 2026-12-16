@@ -73,7 +73,7 @@ Text highlighted in yellow on the site marks details still to be filled in.
 - Phone, WhatsApp and email (Contact page)
 - Founder's personal message (Home page)
 - Registration, PAN, 12A/12AB and 80G details (Transparency page)
-- Photographs of Dr. Sanjay and Dr. S. Sharan, and an original photograph of Ratan Babu
+- An original photograph of Ratan Babu
 
 ## Credits
 
