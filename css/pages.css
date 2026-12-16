@@ -1,0 +1,52 @@
+/* R.B Memorial Trust — Ratan Babu biography, clinics, leadership and timeline. */
+
+/* Bio, clinics, leaders */
+.bio{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:start}
+@media (max-width:820px){.bio{grid-template-columns:1fr}}
+.bio-side{display:grid;gap:16px;position:sticky;top:96px}
+@media (max-width:820px){.bio-side{position:static;max-width:320px}}
+.portrait{aspect-ratio:4/5;max-width:100%;border-radius:10px;background:linear-gradient(160deg,var(--leaf-soft),var(--marigold-soft));display:grid;place-items:center;color:var(--muted);font-size:.9rem;text-align:center;padding:16px;border:1px solid var(--line)}
+.portrait-img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:10px;border:1px solid var(--line);display:block}
+.photo-note{font-size:.8rem;color:var(--muted)}
+.strip,.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.gfig{margin:0;display:grid;gap:6px;min-width:0}
+.gbtn{padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;display:block}
+.gbtn img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .35s ease}
+.gbtn:hover img{transform:scale(1.04)}
+.gfig figcaption{font-size:.86rem;color:var(--muted);line-height:1.4}
+.pimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font-size:.88rem;padding:5px 12px;border-radius:999px;border:1px dashed var(--line);color:var(--muted)}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(10,16,13,.92);display:grid;place-items:center;padding:56px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+#lb figure{margin:0;display:grid;gap:10px;justify-items:center;max-width:min(1100px,100%)}
+#lb img{max-width:100%;max-height:78vh;border-radius:8px;display:block}
+#lb figcaption{color:#F1EDE4;text-align:center;font-size:.95rem;max-width:70ch}
+#lb .lbx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:1.2rem;cursor:pointer}
+#lb .lbn{position:absolute;top:50%;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.3);color:#fff;font-size:1.3rem;cursor:pointer}
+#lb .lbp{left:12px}#lb .lbq{right:12px}
+.bio-text{display:grid;gap:14px;max-width:68ch;min-width:0}
+.bio-text h2{margin-top:14px;font-size:1.4rem}
+.pull{margin:18px 0;padding:18px 0;border-block:1px solid var(--line);font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.4;color:var(--leaf)}
+.legacy{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.legacy div{background:var(--surface);padding:14px 16px;display:grid}
+.legacy b{font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--leaf)}
+.legacy span{color:var(--muted);font-size:.93rem}
+.clinics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.clinic{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:6px;align-content:start}
+.clinic .wk{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--marigold)}
+.clinic h3{font-size:1.15rem}
+.clinic p{color:var(--muted);font-size:.95rem}
+.leader{display:grid;grid-template-columns:140px 1fr;gap:26px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+@media (max-width:640px){.leader{grid-template-columns:1fr}}
+.leader .portrait{aspect-ratio:1;max-width:140px}
+.card img.dp{width:110px;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:10px;border:1px solid var(--line);display:block}
+.leader img.lp{width:140px;max-width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:10px;border:1px solid var(--line);display:block}
+.leader-body{display:grid;gap:10px;min-width:0;max-width:70ch}
+.role{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--marigold)}
+.leader-body blockquote{margin:4px 0 0;padding-left:14px;border-left:3px solid var(--leaf);font-style:italic;color:var(--ink)}
+.trio{display:flex;flex-wrap:wrap;gap:10px}
+.trio span{padding:8px 16px;border-radius:999px;background:var(--leaf-soft);color:var(--leaf);font-weight:600}
+.tl{display:grid;gap:0;border-left:3px solid var(--leaf-soft);margin-left:6px}
+.tl div{position:relative;padding:0 0 18px 22px}
+.tl div::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--surface);border:3px solid var(--leaf)}
+.tl b{font-family:var(--display);font-weight:600;color:var(--leaf);font-size:1.1rem}
+.tl p{color:var(--muted)}

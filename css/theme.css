@@ -1,0 +1,95 @@
+/* R.B Memorial Trust — Theme: nature, animals and music (vine, jal tarang, instruments, stories), founder, gallery and lightbox. */
+
+/* Theme: Ratan Babu's love of nature, animals and music */
+.eyebrow::before{content:"";display:inline-block;width:17px;height:17px;margin-right:7px;vertical-align:-3px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22V11' stroke='black' stroke-width='2' fill='none'/%3E%3Cpath d='M12 14C12 8 8 5 3 5c0 5 4 9 9 9z'/%3E%3Cpath d='M12 11c0-5 3-8 9-8 0 6-4 8-9 8z'/%3E%3C/svg%3E") no-repeat center/contain;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22V11' stroke='black' stroke-width='2' fill='none'/%3E%3Cpath d='M12 14C12 8 8 5 3 5c0 5 4 9 9 9z'/%3E%3Cpath d='M12 11c0-5 3-8 9-8 0 6-4 8-9 8z'/%3E%3C/svg%3E") no-repeat center/contain}
+.vine{margin:0 0 8px}
+.vine svg{display:block;width:100%;height:auto;max-height:96px}
+.ill .s{stroke:var(--ink);stroke-width:1.6;fill:var(--surface);stroke-linejoin:round;stroke-linecap:round}
+.ill .m{fill:var(--marigold-soft)} .ill .l{fill:var(--leaf-soft)} .ill .w{fill:var(--water-soft)}
+.ill .k{fill:var(--ink);stroke:none}
+.ill .g{stroke:var(--marigold);fill:none;stroke-width:2;stroke-linecap:round}
+.ill .v{stroke:var(--leaf);fill:none;stroke-width:2;stroke-linecap:round}
+.ill .ln{stroke:var(--ink);fill:none;stroke-width:1.2;stroke-linecap:round}
+.ill .fl{fill:var(--marigold)}
+.ill .ns{fill:none;stroke:var(--marigold);stroke-width:1.7;stroke-linecap:round}
+.ill .nf{fill:var(--marigold)}
+.bb{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.bw{fill:var(--water);opacity:.55}
+.bl{fill:none;stroke:var(--ink);stroke-width:1.6}
+.rim{fill:none;stroke:var(--ink);stroke-width:1.4}
+@media (prefers-reduced-motion:no-preference){
+  .ill .note{opacity:0;animation:note 5.4s ease-in-out infinite;transform-box:fill-box}
+  .ill .note.d2{animation-delay:1.8s}.ill .note.d3{animation-delay:3.6s}
+  .ill .sway{animation:sway 6s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}
+  .ill .sway.o{animation-delay:-3s}
+}
+@keyframes note{0%{opacity:0;transform:translate(0,6px)}20%{opacity:.95}100%{opacity:0;transform:translate(20px,-36px) rotate(12deg)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+.remember{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px;display:grid;gap:24px}
+@media (max-width:560px){.remember{padding:20px}}
+.remember-head{display:grid;gap:10px;max-width:70ch}
+.traits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.trait{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;padding:14px;border-radius:var(--r);background:var(--paper)}
+.trait .ic,.th-ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.trait .ic svg{width:26px;height:26px}
+.ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.t-nature .ic{background:var(--leaf-soft);color:var(--leaf)}
+.t-animals .ic{background:var(--marigold-soft);color:var(--ph-fg)}
+.t-music .ic{background:var(--water-soft);color:var(--water)}
+.t-inst .ic{background:var(--marigold-soft);color:var(--marigold)}
+.trait b{font-family:var(--display);font-weight:600;font-size:1.1rem;display:block;line-height:1.3}
+.trait span{color:var(--muted);font-size:.93rem}
+.tag.water{background:var(--water-soft);color:var(--water)}
+
+.jt{gap:12px}
+.jt>p{color:var(--muted)}
+.jt-bowls{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.bowl{background:none;border:0;padding:6px 0 4px;cursor:pointer;color:var(--ink);display:grid;justify-items:center;gap:2px;font:inherit;border-radius:10px;min-width:0}
+.bowl:hover{background:var(--water-soft)}
+.bowl svg{width:100%;max-width:62px;height:auto;display:block;overflow:visible}
+.bowl small{font-size:.78rem;color:var(--muted);font-weight:600}
+.bowl .rip{fill:none;stroke:var(--water);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.bowl.hit .rip{animation:rip .9s ease-out}
+.bowl.hit svg{animation:tap .25s ease-out}
+.bowl.hit small{color:var(--water)}
+@keyframes rip{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes tap{50%{transform:translateY(2px)}}
+.jt-ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.jt-hint{font-size:.85rem;color:var(--muted)}
+
+.instruments{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.inst{padding:0;overflow:hidden;gap:0}
+.inst .art{background:var(--paper);border-bottom:1px solid var(--line);padding:10px 14px;display:grid;place-items:center}
+.inst .art svg{width:100%;max-width:210px;height:auto;display:block}
+.inst .body{padding:16px 18px 18px;display:grid;gap:4px}
+.inst .hi{color:var(--marigold);font-weight:600;font-size:.95rem}
+.inst p{color:var(--muted);font-size:.93rem}
+
+.story-filter{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.92rem;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip svg{width:16px;height:16px}
+.chip[aria-pressed="true"]{background:var(--leaf);color:var(--on-leaf);border-color:var(--leaf)}
+.story{position:relative;border-top:4px solid var(--sc);padding-top:24px}
+.story::before{content:"“";position:absolute;right:18px;top:2px;font-family:var(--display);font-size:4.2rem;line-height:1;color:var(--sc);opacity:.25}
+.story .th{display:inline-flex;gap:6px;align-items:center;font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sc)}
+.story .th svg{width:17px;height:17px}
+.story .who{font-size:.9rem;color:var(--muted)}
+.founder{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}
+@media (max-width:640px){.founder{grid-template-columns:1fr;padding:20px}.founder-photo{max-width:180px}}
+.founder-img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:10px;border:1px solid var(--line);display:block}
+.founder-quote{margin:0;padding-left:18px;border-left:3px solid var(--marigold);font-size:1.08rem;line-height:1.7}
+.sig span{color:var(--muted);font-size:.92rem}
+.s-nature{--sc:var(--leaf)} .s-animals{--sc:var(--marigold)} .s-music{--sc:var(--water)} .s-service{--sc:var(--muted)}
+
+footer{background:var(--surface);border-top:1px solid var(--line);padding-block:0 32px;font-size:.93rem}
+.foot{display:grid;gap:28px;grid-template-columns:1.4fr repeat(3,1fr);padding-top:36px}
+@media (max-width:800px){.foot{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.foot{grid-template-columns:1fr}}
+.foot h4{margin:0 0 10px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.foot a{display:block;color:var(--ink);text-decoration:none;padding:2px 0}
+.foot a:hover{color:var(--leaf)}
+.fine{color:var(--muted);margin-top:28px;font-size:.85rem}
+@media (prefers-reduced-motion:no-preference){.page:not([hidden]){animation:rise .35s ease-out}@keyframes rise{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
