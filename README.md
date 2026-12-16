@@ -43,6 +43,17 @@ Scripts are plain (non-module) files loaded in order at the bottom of `index.htm
 Open `index.html` in any browser, or publish it with **GitHub Pages**:
 Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder `/ (root)`.
 
+The site is served at **https://rbmemorialtrust.org** (set by the `CNAME` file in this repository).
+DNS for the domain:
+
+| Type | Name | Value |
+|---|---|---|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | rbmemorialtrust.github.io |
+
 ## Common updates
 
 | To change | Edit |
