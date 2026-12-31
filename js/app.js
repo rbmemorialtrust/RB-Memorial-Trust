@@ -24,6 +24,8 @@ $("#contactForm").addEventListener("submit",e=>{e.preventDefault();const m=$("#f
   .then(r=>r.json().then(d=>({ok:r.ok,d})))
   .then(({ok,d})=>{if(!ok||String(d.success)!=="true"){console.warn("Enquiry form:",d);throw new Error(d.message||"failed");}
     m.className="ok";m.textContent=`Thank you, ${name}. Your enquiry has been sent to the Trust. We will reply to you by email soon.`;e.target.reset();})
-  .catch(err=>{m.className="note";const why=/activat/i.test(err.message)?" The form is still being set up.":"";m.innerHTML=`Sorry, your enquiry could not be sent.${why} Please try again later, or email us at <a href="mailto:${ENQUIRY_EMAIL}">${ENQUIRY_EMAIL}</a>.`;})
+  .catch(err=>{console.warn("Enquiry form:",err);m.className="note";
+    const subj=`Website enquiry: ${type} from ${name}`,body=`Enquiry type: ${type}\nName: ${name}\nPhone: ${$("#cf-phone").value.trim()||"Not given"}\nEmail: ${$("#cf-email").value.trim()}\n\n${$("#cf-msg").value.trim()}`;
+    m.innerHTML=`Sorry, we couldn't send your enquiry from this page. <a class="btn btn-leaf" style="margin-top:8px;display:inline-block" href="mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">Send it by email instead</a><br><small>This opens your email app with your enquiry already filled in, addressed to ${ENQUIRY_EMAIL}.</small>`;})
   .finally(()=>{btn.disabled=false;btn.textContent="Send enquiry";});});
 route();
