@@ -9,3 +9,8 @@ const IMPACT = {"Patients seen at the clinic":null,"Clinic days held":null,"Stud
 const ENQUIRY_EMAIL="info.rbmemorialtrust@gmail.com";
 const ENQUIRY_ENDPOINT="https://api.web3forms.com/submit";
 const ENQUIRY_KEY="7dd1b651-3d7e-4894-a50e-542ed6c8ea4d";
+
+/* Share-a-memory form. Stories are emailed through Web3Forms (key above) and, once the Google
+   Apps Script in tools/google-apps-script/ is set up, also saved to the Trust's Google Sheet.
+   Paste the script's web-app URL here (ends in /exec). Leave empty to use email only. */
+const STORIES_API="";

@@ -74,6 +74,13 @@ Web3Forms (web3forms.com), a free service that needs no server. The address and 
 key are in `js/config.js`; manage the form by signing in to web3forms.com with that Gmail
 account. If sending ever fails, visitors are offered a pre-filled email instead.
 
+## Share a memory
+
+The **Share a memory** page (`#share-memory`) emails each story to the Trust for review.
+To have approved stories appear on the site automatically, set up the Google Sheet as described
+in `tools/google-apps-script/README.md` and paste its web-app URL into `STORIES_API` in
+`js/config.js`.
+
 ## Still needed
 
 - UPI ID and QR code (Donate page)
