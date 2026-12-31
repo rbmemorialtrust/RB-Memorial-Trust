@@ -105,3 +105,9 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding-block:
 .foot a.btn{padding:10px 18px}
 .foot a.btn:hover,.foot a.social-btn:hover{color:var(--on-leaf)}
 .foot a.btn:hover{color:var(--on-marigold)}
+
+/* Full-width shared stories */
+.story-full{grid-column:1/-1}
+.story-full .sub{margin-top:-6px;font-weight:600;color:var(--sc)}
+.story-full p{max-width:72ch}
+.s-wisdom{--sc:var(--marigold)}

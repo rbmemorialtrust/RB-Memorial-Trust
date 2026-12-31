@@ -5,6 +5,8 @@ const IC={
  animals:`<svg class="ico" viewBox="0 0 24 24"><circle cx="6.5" cy="10" r="1.9"/><circle cx="10" cy="6.2" r="1.9"/><circle cx="14" cy="6.2" r="1.9"/><circle cx="17.5" cy="10" r="1.9"/><path d="M12 11.5c-3 0-5.5 3.3-5.5 5.8 0 1.9 1.5 2.9 3.1 2.9 1 0 1.5-.6 2.4-.6s1.4.6 2.4.6c1.6 0 3.1-1 3.1-2.9 0-2.5-2.5-5.8-5.5-5.8z"/></svg>`,
  music:`<svg class="ico" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>`,
  inst:`<svg class="ico" viewBox="0 0 24 24"><path d="M3 18 18 3l3 3L6 21z"/><circle cx="8.6" cy="15.4" r=".8"/><circle cx="11.6" cy="12.4" r=".8"/><circle cx="14.6" cy="9.4" r=".8"/><path d="M5.3 15.7l3 3"/></svg>`,
+
+ wisdom:`<svg class="ico" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg>`,
  service:`<svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 5a5.2 5.2 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg>`};
 $("#traits").innerHTML=[["nature","Nature lover","He found peace and joy in the natural world."],["animals","Animal lover","His kindness reached animals as well as people."],["music","Music lover","Music was one of the great joys of his life."],["inst","Instrument player","Bansuri, harmonium, jhal, tabla and jal tarang."]].map(([k,h,p])=>`<div class="trait t-${k}"><span class="ic">${IC[k]}</span><div><b>${h}</b><span>${p}</span></div></div>`).join("");
 
