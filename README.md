@@ -67,12 +67,19 @@ DNS for the domain:
 
 Text highlighted in yellow on the site marks details still to be filled in.
 
+## Contact form
+
+The "Send enquiry" form emails each enquiry to info.rbmemorialtrust@gmail.com through
+FormSubmit (formsubmit.co), a free service that needs no server. The address is set in
+`js/config.js`. The first enquiry sends an activation email to that inbox; click
+"Activate Form" in it once, and every enquiry after that is delivered.
+
 ## Still needed
 
 - UPI ID and QR code (Donate page)
-- Phone, WhatsApp and email (Contact page)
+- Phone and WhatsApp (Contact page)
 - Founder's personal message (Home page)
-- Registration, PAN, 12A/12AB and 80G details (Transparency page)
+- 12A/12AB and 80G details, once obtained (Transparency page)
 - An original photograph of Ratan Babu
 
 ## Credits

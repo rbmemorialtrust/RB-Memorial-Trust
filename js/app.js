@@ -15,5 +15,15 @@ $("#copyAcct").addEventListener("click",async()=>{const t=$("#acctNo").textConte
 $("#copyUpi").addEventListener("click",async()=>{const t=$("#upi").textContent.trim(),b=$("#copyUpi");try{await navigator.clipboard.writeText(t);b.textContent="Copied";}catch{const r=document.createRange();r.selectNodeContents($("#upi"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, press Ctrl+C";}setTimeout(()=>b.textContent="Copy UPI ID",2000);});
 $("#contactForm").addEventListener("submit",e=>{e.preventDefault();const m=$("#formMsg");m.hidden=false;
   if(!$("#cf-name").value.trim()||!$("#cf-email").value.includes("@")||!$("#cf-msg").value.trim()){m.className="note";m.textContent="Please add your name, a valid email and a message.";return;}
-  m.className="ok";m.textContent="Preview only: this form is not yet connected. On the live site it will send your enquiry to the Trust's email.";});
+  if($("#cf-website").value)return; /* spam trap: real visitors never fill this hidden field */
+  const btn=e.target.querySelector('button[type="submit"]'),type=$("#cf-type").value,name=$("#cf-name").value.trim();
+  btn.disabled=true;btn.textContent="Sending…";m.className="note";m.textContent="Sending your enquiry…";
+  fetch(ENQUIRY_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({
+    _subject:`Website enquiry: ${type} from ${name}`,_template:"table",_captcha:"false",_replyto:$("#cf-email").value.trim(),
+    "Enquiry type":type,Name:name,Phone:$("#cf-phone").value.trim()||"Not given",Email:$("#cf-email").value.trim(),Message:$("#cf-msg").value.trim()})})
+  .then(r=>r.json().then(d=>({ok:r.ok,d})))
+  .then(({ok,d})=>{if(!ok||String(d.success)!=="true")throw new Error(d.message||"failed");
+    m.className="ok";m.textContent=`Thank you, ${name}. Your enquiry has been sent to the Trust. We will reply to you by email soon.`;e.target.reset();})
+  .catch(()=>{m.className="note";m.innerHTML=`Sorry, your enquiry could not be sent. Please try again, or email us at <a href="mailto:${ENQUIRY_EMAIL}">${ENQUIRY_EMAIL}</a>.`;})
+  .finally(()=>{btn.disabled=false;btn.textContent="Send enquiry";});});
 route();
