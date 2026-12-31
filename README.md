@@ -70,9 +70,9 @@ Text highlighted in yellow on the site marks details still to be filled in.
 ## Contact form
 
 The "Send enquiry" form emails each enquiry to info.rbmemorialtrust@gmail.com through
-FormSubmit (formsubmit.co), a free service that needs no server. The address is set in
-`js/config.js`. The first enquiry sends an activation email to that inbox; click
-"Activate Form" in it once, and every enquiry after that is delivered.
+Web3Forms (web3forms.com), a free service that needs no server. The address and access
+key are in `js/config.js`; manage the form by signing in to web3forms.com with that Gmail
+account. If sending ever fails, visitors are offered a pre-filled email instead.
 
 ## Still needed
 

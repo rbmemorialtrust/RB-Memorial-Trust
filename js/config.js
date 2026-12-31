@@ -4,6 +4,8 @@ const ACTIVE_DISTRICTS = ["Lakhisarai"];
 const IMPACT = {"Patients seen at the clinic":null,"Clinic days held":null,"Students supported":null,"Women supported":null,"Senior citizens supported":null,"Scholarships given":null,"Communities reached":null,"Volunteers involved":null,"Partner organisations":null};
 /* ================================================= */
 
-/* Contact form: enquiries are emailed to this address through FormSubmit (formsubmit.co). */
+/* Contact form: enquiries are emailed to the Trust's inbox through Web3Forms (web3forms.com).
+   The access key only lets the form send messages to that inbox; it is safe to publish. */
 const ENQUIRY_EMAIL="info.rbmemorialtrust@gmail.com";
-const ENQUIRY_ENDPOINT="https://formsubmit.co/ajax/"+ENQUIRY_EMAIL;
+const ENQUIRY_ENDPOINT="https://api.web3forms.com/submit";
+const ENQUIRY_KEY="7dd1b651-3d7e-4894-a50e-542ed6c8ea4d";

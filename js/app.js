@@ -19,7 +19,7 @@ $("#contactForm").addEventListener("submit",e=>{e.preventDefault();const m=$("#f
   const btn=e.target.querySelector('button[type="submit"]'),type=$("#cf-type").value,name=$("#cf-name").value.trim();
   btn.disabled=true;btn.textContent="Sending…";m.className="note";m.textContent="Sending your enquiry…";
   fetch(ENQUIRY_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({
-    _subject:`Website enquiry: ${type} from ${name}`,_template:"table",_captcha:"false",_replyto:$("#cf-email").value.trim(),
+    access_key:ENQUIRY_KEY,subject:`Website enquiry: ${type} from ${name}`,from_name:"R.B Memorial Trust website",replyto:$("#cf-email").value.trim(),botcheck:false,
     "Enquiry type":type,Name:name,Phone:$("#cf-phone").value.trim()||"Not given",Email:$("#cf-email").value.trim(),Message:$("#cf-msg").value.trim()})})
   .then(r=>r.json().then(d=>({ok:r.ok,d})))
   .then(({ok,d})=>{if(!ok||String(d.success)!=="true"){console.warn("Enquiry form:",d);throw new Error(d.message||"failed");}
