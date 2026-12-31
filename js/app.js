@@ -22,8 +22,8 @@ $("#contactForm").addEventListener("submit",e=>{e.preventDefault();const m=$("#f
     _subject:`Website enquiry: ${type} from ${name}`,_template:"table",_captcha:"false",_replyto:$("#cf-email").value.trim(),
     "Enquiry type":type,Name:name,Phone:$("#cf-phone").value.trim()||"Not given",Email:$("#cf-email").value.trim(),Message:$("#cf-msg").value.trim()})})
   .then(r=>r.json().then(d=>({ok:r.ok,d})))
-  .then(({ok,d})=>{if(!ok||String(d.success)!=="true")throw new Error(d.message||"failed");
+  .then(({ok,d})=>{if(!ok||String(d.success)!=="true"){console.warn("Enquiry form:",d);throw new Error(d.message||"failed");}
     m.className="ok";m.textContent=`Thank you, ${name}. Your enquiry has been sent to the Trust. We will reply to you by email soon.`;e.target.reset();})
-  .catch(()=>{m.className="note";m.innerHTML=`Sorry, your enquiry could not be sent. Please try again, or email us at <a href="mailto:${ENQUIRY_EMAIL}">${ENQUIRY_EMAIL}</a>.`;})
+  .catch(err=>{m.className="note";const why=/activat/i.test(err.message)?" The form is still being set up.":"";m.innerHTML=`Sorry, your enquiry could not be sent.${why} Please try again later, or email us at <a href="mailto:${ENQUIRY_EMAIL}">${ENQUIRY_EMAIL}</a>.`;})
   .finally(()=>{btn.disabled=false;btn.textContent="Send enquiry";});});
 route();
